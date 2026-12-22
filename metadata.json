@@ -1,0 +1,6 @@
+{
+  "name": "Tilawah",
+  "description": "A serene Quran recitation library featuring world-famous sheikhs across classical narrations, paired with Uthmani Arabic script and English translation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

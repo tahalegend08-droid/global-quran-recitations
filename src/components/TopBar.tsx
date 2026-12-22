@@ -1,4 +1,5 @@
 import React from 'react';
+import { Download } from 'lucide-react';
 import type { NavTab } from '../types/quran';
 
 interface TopBarProps {
@@ -6,6 +7,8 @@ interface TopBarProps {
   onSelectTab: (tab: NavTab) => void;
   hasResumeTarget: boolean;
   onPrimaryAction: () => void;
+  isInstallAvailable: boolean;
+  onInstall: () => void;
 }
 
 const NAV_ITEMS: { id: NavTab; label: string }[] = [
@@ -21,6 +24,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSelectTab,
   hasResumeTarget,
   onPrimaryAction,
+  isInstallAvailable,
+  onInstall,
 }) => {
   return (
     <header className="sticky top-0 z-30 border-b border-[#e4dfd4] bg-[#f8f6f1]/95 backdrop-blur-md dark:border-[#252a28] dark:bg-[#0e1010]/95">
@@ -65,7 +70,18 @@ export const TopBar: React.FC<TopBarProps> = ({
         </nav>
 
         {/* Zone 3: Single primary action */}
-        <div className="flex items-center shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onInstall}
+            className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#d6d0c5] px-3 py-2 text-xs font-semibold text-[#0f5132] transition-colors hover:border-[#0f5132] hover:bg-[#eeebe4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5132] dark:border-[#39403c] dark:text-[#58bf91] dark:hover:border-[#34a876] dark:hover:bg-[#1b211e] dark:focus-visible:outline-[#34a876] cursor-pointer"
+            title={isInstallAvailable ? 'Install Tilawah on this device' : 'View app installation instructions'}
+          >
+            <Download size={15} aria-hidden="true" />
+            <span className="hidden sm:inline">
+              {isInstallAvailable ? 'Install App' : 'Get App'}
+            </span>
+          </button>
           <button
             type="button"
             onClick={onPrimaryAction}

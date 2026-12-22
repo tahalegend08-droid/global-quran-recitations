@@ -25,6 +25,11 @@ import { AudioPlayerBar } from './components/AudioPlayerBar';
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
 const SLEEP_OPTIONS: SleepTimerOption[] = [0, 15, 30, 45, 60, -1];
 
+interface InstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 function recordingKey(reciterId: number, moshafId: number, surahNumber: number): string {
   return `${reciterId}:${moshafId}:${surahNumber}`;
 }
@@ -38,9 +43,17 @@ export default function App() {
   const [reciters, setReciters] = useState<Reciter[]>([]);
   const [isLoadingReciters, setIsLoadingReciters] = useState(true);
   const [isFallbackCatalog, setIsFallbackCatalog] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
 
   // Navigation & view state
-  const [activeTab, setActiveTab] = useState<NavTab>('reciters');
+  const [activeTab, setActiveTab] = useState<NavTab>(() => {
+    const requestedTab = new URLSearchParams(window.location.search).get('tab');
+    return ['reciters', 'surahs', 'learn', 'listening', 'favorites'].includes(
+      requestedTab || ''
+    )
+      ? (requestedTab as NavTab)
+      : 'reciters';
+  });
   const [selectedReciter, setSelectedReciter] = useState<Reciter | null>(null);
   const [surahsTabReciter, setSurahsTabReciter] = useState<Reciter | null>(null);
 
@@ -92,6 +105,31 @@ export default function App() {
   useEffect(() => {
     storage.setArabicFontSize(arabicFontSize);
   }, [arabicFontSize]);
+
+  useEffect(() => {
+    const handleInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', handleInstallPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', handleInstallPrompt);
+  }, []);
+
+  const installApp = useCallback(async () => {
+    if (installPrompt) {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === 'accepted') setInstallPrompt(null);
+      return;
+    }
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    window.alert(
+      isIos
+        ? 'To install Tilawah, tap Share in Safari, then choose “Add to Home Screen”.'
+        : 'To install Tilawah, open your browser menu and choose “Install app” or “Add to Home screen”.'
+    );
+  }, [installPrompt]);
 
   // Load live reciters directory
   useEffect(() => {
@@ -511,6 +549,8 @@ export default function App() {
         onSelectTab={handleSelectTab}
         hasResumeTarget={Boolean(activeTrack || history.length > 0)}
         onPrimaryAction={handlePrimaryHeaderAction}
+        isInstallAvailable={Boolean(installPrompt)}
+        onInstall={installApp}
       />
 
       <main className={`flex-1 ${activeTrack ? 'pb-24' : ''}`}>

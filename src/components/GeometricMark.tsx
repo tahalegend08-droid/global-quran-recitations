@@ -40,8 +40,8 @@ export const GeometricMark: React.FC<GeometricMarkProps> = ({
 );
 
 export const ARCH_IMAGES = {
-  heroCourtyard: '/src/assets/images/hero_masjid_courtyard_1797962038347.jpg',
-  archiveHall: '/src/assets/images/banner_archive_hall_1797962038363.jpg',
-  haramDawn: '/src/assets/images/featured_haram_dawn_1797962040366.jpg',
-  manuscriptDesk: '/src/assets/images/featured_manuscript_desk_1797962038585.jpg',
+  heroCourtyard: `${import.meta.env.BASE_URL}src/assets/images/hero_masjid_courtyard_1797962038347.jpg`,
+  archiveHall: `${import.meta.env.BASE_URL}src/assets/images/banner_archive_hall_1797962038363.jpg`,
+  haramDawn: `${import.meta.env.BASE_URL}src/assets/images/featured_haram_dawn_1797962040366.jpg`,
+  manuscriptDesk: `${import.meta.env.BASE_URL}src/assets/images/featured_manuscript_desk_1797962038585.jpg`,
 };

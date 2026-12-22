@@ -8,6 +8,12 @@ Production app: https://tahalegend08-droid.github.io/global-quran-recitations/
 
 This app is deployed automatically to GitHub Pages after changes are pushed to `main`.
 
+## Install Tilawah
+
+- Open the production app in Chrome or Edge and select **Get App**, or use the browser's **Install app** command.
+- On iPhone or iPad, open the app in Safari, tap **Share**, then select **Add to Home Screen**.
+- The installed PWA opens in its own window, supports offline navigation of previously loaded screens, and keeps favorites and listening progress on the device.
+
 This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/35cb7cda-ed65-405e-933e-e61048c50a56

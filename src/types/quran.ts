@@ -83,7 +83,7 @@ export interface HistoryEntry {
 
 export type RepeatMode = 'auto' | 'one' | 'off';
 
-export type NavTab = 'reciters' | 'surahs' | 'learn' | 'listening' | 'favorites';
+export type NavTab = 'reciters' | 'surahs' | 'learn' | 'athkar' | 'listening' | 'favorites';
 
 export type SleepTimerOption = 0 | 15 | 30 | 45 | 60 | -1; // -1 = end of surah
 
@@ -141,4 +141,35 @@ export interface LearnProgress {
   learnedSurahs: number[];
   checkedAyahs: Record<number, number[]>; // surahNumber -> numberInSurah[]
   learnedLetters: string[];
+}
+
+export type DhikrCategory = 'morning' | 'evening' | 'prayer' | 'daily';
+
+export interface DhikrItem {
+  id: string;
+  category: DhikrCategory;
+  title: string;
+  arabic: string;
+  transliteration: string;
+  translation: string;
+  targetCount: number;
+  source: string;
+  benefit?: string;
+  quranAudio?: {
+    surahNumber: number;
+    ayahNumber: number;
+  };
+}
+
+export interface AllahName {
+  number: number;
+  arabic: string;
+  transliteration: string;
+  meaning: string;
+}
+
+export interface AthkarProgress {
+  dateKey: string; // YYYY-MM-DD so daily counts reset cleanly each day
+  counts: Record<string, number>;
+  savedNames: number[];
 }

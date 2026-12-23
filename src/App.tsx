@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import type {
   ActiveTrack,
+  AthkarProgress,
   FavoriteRecording,
   HistoryEntry,
   LearnProgress,
@@ -18,6 +19,7 @@ import { RecitersView } from './components/RecitersView';
 import { ReciterDetailView } from './components/ReciterDetailView';
 import { SurahsView } from './components/SurahsView';
 import { LearnView } from './components/LearnView';
+import { AthkarView } from './components/AthkarView';
 import { ListeningView } from './components/ListeningView';
 import { FavoritesView } from './components/FavoritesView';
 import { AudioPlayerBar } from './components/AudioPlayerBar';
@@ -48,7 +50,7 @@ export default function App() {
   // Navigation & view state
   const [activeTab, setActiveTab] = useState<NavTab>(() => {
     const requestedTab = new URLSearchParams(window.location.search).get('tab');
-    return ['reciters', 'surahs', 'learn', 'listening', 'favorites'].includes(
+    return ['reciters', 'surahs', 'learn', 'athkar', 'listening', 'favorites'].includes(
       requestedTab || ''
     )
       ? (requestedTab as NavTab)
@@ -76,6 +78,9 @@ export default function App() {
   const [history, setHistory] = useState<HistoryEntry[]>(() => storage.getHistory());
   const [learnProgress, setLearnProgress] = useState<LearnProgress>(() =>
     storage.getLearnProgress()
+  );
+  const [athkarProgress, setAthkarProgress] = useState<AthkarProgress>(() =>
+    storage.getAthkarProgress()
   );
 
   // Audio playback state
@@ -160,6 +165,17 @@ export default function App() {
       setLearnProgress((prev) => {
         const next = updater(prev);
         storage.setLearnProgress(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const updateAthkarProgress = useCallback(
+    (updater: (prev: AthkarProgress) => AthkarProgress) => {
+      setAthkarProgress((prev) => {
+        const next = updater(prev);
+        storage.setAthkarProgress(next);
         return next;
       });
     },
@@ -605,6 +621,12 @@ export default function App() {
           <LearnView
             progress={learnProgress}
             onUpdateProgress={updateLearnProgress}
+            onPauseGlobalAudio={pauseGlobalAudio}
+          />
+        ) : activeTab === 'athkar' ? (
+          <AthkarView
+            progress={athkarProgress}
+            onUpdateProgress={updateAthkarProgress}
             onPauseGlobalAudio={pauseGlobalAudio}
           />
         ) : activeTab === 'listening' ? (

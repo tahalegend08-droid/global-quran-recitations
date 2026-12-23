@@ -15,7 +15,7 @@ const NAV_ITEMS: { id: NavTab; label: string }[] = [
   { id: 'reciters', label: 'Reciters' },
   { id: 'surahs', label: 'Surahs' },
   { id: 'learn', label: 'Learn' },
-  { id: 'listening', label: 'Listening' },
+  { id: 'athkar', label: 'Athkar' },
   { id: 'favorites', label: 'Favorites' },
 ];
 

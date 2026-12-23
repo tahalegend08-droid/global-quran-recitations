@@ -14,6 +14,12 @@ This app is deployed automatically to GitHub Pages after changes are pushed to `
 - On iPhone or iPad, open the app in Safari, tap **Share**, then select **Add to Home Screen**.
 - The installed PWA opens in its own window, supports offline navigation of previously loaded screens, and keeps favorites and listening progress on the device.
 
+## Latest Features
+
+- Daily morning, evening, and general Athkar with repetition progress
+- The 99 Names of Allah with meanings and saved-name support
+- Daily Athkar progress stored locally on the device
+
 This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/35cb7cda-ed65-405e-933e-e61048c50a56

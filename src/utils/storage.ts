@@ -1,4 +1,9 @@
-import type { FavoriteRecording, HistoryEntry, LearnProgress } from '../types/quran';
+import type {
+  AthkarProgress,
+  FavoriteRecording,
+  HistoryEntry,
+  LearnProgress,
+} from '../types/quran';
 
 const KEYS = {
   favoriteReciters: 'tilawah:fav_reciters:v1',
@@ -8,6 +13,7 @@ const KEYS = {
   showTranslation: 'tilawah:show_translation:v1',
   arabicFontSize: 'tilawah:arabic_size:v1',
   learnProgress: 'tilawah:learn_progress:v1',
+  athkarProgress: 'tilawah:athkar_progress:v1',
 };
 
 const DEFAULT_LEARN_PROGRESS: LearnProgress = {
@@ -15,6 +21,14 @@ const DEFAULT_LEARN_PROGRESS: LearnProgress = {
   checkedAyahs: {},
   learnedLetters: [],
 };
+
+export function todayDateKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
 function safeRead<T>(key: string, fallback: T): T {
   try {
@@ -60,6 +74,23 @@ export const storage = {
   getLearnProgress: (): LearnProgress =>
     safeRead<LearnProgress>(KEYS.learnProgress, DEFAULT_LEARN_PROGRESS),
   setLearnProgress: (val: LearnProgress) => safeWrite(KEYS.learnProgress, val),
+
+  getAthkarProgress: (): AthkarProgress => {
+    const today = todayDateKey();
+    const stored = safeRead<AthkarProgress | null>(KEYS.athkarProgress, null);
+    if (!stored) {
+      return { dateKey: today, counts: {}, savedNames: [] };
+    }
+    if (stored.dateKey !== today) {
+      return { dateKey: today, counts: {}, savedNames: stored.savedNames || [] };
+    }
+    return {
+      dateKey: today,
+      counts: stored.counts || {},
+      savedNames: stored.savedNames || [],
+    };
+  },
+  setAthkarProgress: (val: AthkarProgress) => safeWrite(KEYS.athkarProgress, val),
 };
 
 export function formatTime(seconds: number): string {
